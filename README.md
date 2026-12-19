@@ -110,3 +110,18 @@ void Print_Tenth();
 }
 ```
 
+# ECE 528/L Lab 3 — Line Follower
+
+## Overview
+
+This lab combines the eight-channel QTRX reflectance sensor array with the TI-RSLK robot’s motor drivers to follow a black-line maze. A finite-state machine uses the sensor readings and the robot’s progress through the maze to decide when to drive forward or turn.
+
+## Analysis and Results
+
+- **Line tracking.** The robot is expected to drive forward when the center sensors detect the black line. When the sensor readings indicate that the robot has drifted to one side, the controller adjusts the motor commands to bring it back toward the center.
+- **Periodic control.** Timer interrupts schedule sensor sampling and controller updates. The main `while` loop remains empty.
+- **Maze completion.** The expected result is for the robot to explore the T-intersection, return toward the starting point, and reach the dead end. The controller tracks its progress because the same T-intersection can produce the same sensor reading on a later pass.
+
+## Author Contributions
+
+Jose Flores and Erendira Miranda worked together on this lab.
