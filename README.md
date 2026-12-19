@@ -118,9 +118,14 @@ This lab combines the eight-channel QTRX reflectance sensor array with the TI-RS
 
 ## Analysis and Results
 
-- **Line tracking.** The robot is expected to drive forward when the center sensors detect the black line. When the sensor readings indicate that the robot has drifted to one side, the controller adjusts the motor commands to bring it back toward the center.
+- **Line tracking.** The robot is expected to drive forward when the middle sensors detect the black line. When the readings indicate that the robot has drifted to one side, the controller adjusts the motor commands to guide it back toward the center.
 - **Periodic control.** Timer interrupts schedule sensor sampling and controller updates. The main `while` loop remains empty.
-- **Maze completion.** The expected result is for the robot to explore the T-intersection, return toward the starting point, and reach the dead end. The controller tracks its progress because the same T-intersection can produce the same sensor reading on a later pass.
+- **Maze completion.** The robot is expected to explore the T-intersection, return toward the starting point, and reach the dead end. The controller tracks its progress through the maze so it can choose the appropriate action when it encounters the same sensor pattern again.
+
+## Known Issues or Limitations
+
+- An all-zero sensor reading can indicate a dead end or that the robot has drifted completely off the line. The controller needs its current state to decide how to respond.
+- If the robot travels too far between sensor samples, it can overshoot a turn or miss a short intersection. Detection depends on the robot’s speed and how often the controller reads the sensor array.
 
 ## Author Contributions
 
